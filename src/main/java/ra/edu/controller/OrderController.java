@@ -17,4 +17,9 @@ public class OrderController {
     public String healthCheck() {
         return "Order Service is Up";
     }
+
+    @org.springframework.web.bind.annotation.GetMapping("/{id}")
+    public org.springframework.http.ResponseEntity<?> getOrderById(@org.springframework.web.bind.annotation.PathVariable Long id) {
+        return org.springframework.http.ResponseEntity.ok(orderService.findById(id));
+    }
 }

@@ -9,4 +9,9 @@ import ra.edu.repository.OrderRepository;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+
+    public ra.edu.entity.Order findById(Long id) {
+        return orderRepository.findById(id)
+                .orElseThrow(() -> new ra.edu.exception.ResourceNotFoundException("Order not found with id: " + id));
+    }
 }
